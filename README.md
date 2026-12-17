@@ -2,8 +2,8 @@
 
 A fast, 100% local Windows video editor — **zero watermark**, **zero account required**, clean 720p & 1080p NVENC GPU / CPU MP4 export.
 
-**[Download Sauzey-Basic-Windows.zip (v1.0.0 · Windows 64-bit · 188.1 MiB)](https://github.com/freewho99/sauzey-basic/releases/latest/download/Sauzey-Basic-Windows.zip)**  
-SHA-256: `CDA6FEAF1767DA397EFC48143082296F1A5281A590FE0B6A920A472493A5FB89`
+**[Download Sauzey-Basic-Windows.zip (v1.1.0 · Windows 64-bit · 188.2 MiB)](https://github.com/freewho99/sauzey-basic/releases/latest/download/Sauzey-Basic-Windows.zip)**  
+SHA-256: `8D4CDBD9B51F284B1917A1D147C4BC690DD67110A4E87FB76B469E4CCD2C5578`
 
 ---
 

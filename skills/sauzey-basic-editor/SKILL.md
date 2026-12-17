@@ -37,9 +37,11 @@ Upload local video, images, or audio into the workspace:
 
 Use the bundled **CC0 Starter Sound Pack** (`sounds/starter/`):
 - **`GET <url>sound-packs`** lists available packs and metadata (`id`, `name`, `group`, `file`, `seconds`, `peakAt`, `lufs`).
-- **`POST <url>add-sound`** with JSON `{ "pack": "starter", "file": "<relative-file>", "name": "<label>", "measure": true }` copies the WAV into the workspace `imports/` folder and returns a ready asset object.
+- **`POST <url>add-sound`** with JSON `{ "pack": "s-starter", "file": "<relative-file>", "name": "<label>", "measure": true }` copies the WAV into the workspace `imports/` folder and returns a ready asset object.
 
 ## 3. Sequence v2 Timeline Contract (`POST <url>save`)
+
+`fps` is `"24/1"`, `"30/1"` or `"60/1"`, in both editions. Pick it before placing anything, to match the footage (the asset's `fps`): every position and length below is a count of frames at that rate. Changing only `fps` later changes the speed of everything; use **Export settings > Frames per second** in the app, which recounts the whole project.
 
 Save the project with **`POST <url>save`** sending JSON matching `Sequence` v2:
 
@@ -83,7 +85,7 @@ Save the project with **`POST <url>save`** sending JSON matching `Sequence` v2:
 
 ### Basic Export & Title Rendering Gotcha
 
-- Clean visual/audio/Overlay-1 timelines (no `titles` or burned `captions`) can be exported directly via **`POST <url>export`** -> poll **`GET <url>job/<jobId>`** until `status === "done"` -> download from **`<url>download/<jobId>`** (or find it in `<workspace>/exports/`).
+- Clean visual/audio/Overlay-1 timelines (no `titles` or burned `captions`) can be exported directly via **`POST <url>export`** (send the whole project JSON as the body) -> poll **`GET <url>job/<jobId>`** until `status === "done"` -> download from **`<url>download/<jobId>`** (or find it in `<workspace>/exports/`).
 - If the timeline includes **`titles` or burned-in `captions`**, launch Sauzey normally (without `SAUZEY_NO_LAUNCH=1`) or drive the `#export` button in a headless Chromium/Playwright session so the UI renders transparent PNG lettering layers via `POST <url>picture` before triggering `POST <url>export`.
 
 ## 4. Sauzey Basic vs. Sauzey Full Boundaries
@@ -91,7 +93,7 @@ Save the project with **`POST <url>save`** sending JSON matching `Sequence` v2:
 Never emit these Pro-only fields or call these endpoints when targeting **Sauzey Basic** (the server will reject them with HTTP 400):
 - **Sequence / Clip:** `exportSize > 1080` (`1440`/`2160`), `look`, `lyricBacking`, `captionStyle` starting with `lyric`, `clip.ramp`, `clip.colour`, `clip.hits`, `clip.censor`, `clip.colourCard`.
 - **Overlays / Titles / Audio:** `overlay.lane > 0` (Overlay 2), `overlay.keys`, `overlay.steady`, `overlay.cropLeft/Right/Top/Bottom`, `overlay.rotate`, `overlay.flip`, `overlay.keyColour`, `title.keys`, `title.steady`, `audio.hits`, `audio.censor`.
-- **Pro API routes:** `/transcribe`, `/make-voice`, `/voice-preview`, `/record`, `/pauses`, `/retakes`, `/voiced`, `/beat`, `/reverse`, `/look-*`, `/my-look`, `/colour-table`, `/my-style`, `/style-*`, `/lyric-styles`.
+- **Pro API routes:** `/transcribe`, `/make-voice`, `/voice-preview`, `/record`, `/pauses`, `/retakes`, `/beat`, `/reverse`, `/look-*`, `/my-look`, `/colour-table`, `/my-style`, `/style-*`, `/lyric-styles`.
 
 When a user asks for Whisper AI auto-captions, Lyric Video mode, `.cube` LUT colour grading, Green Screen, Overlay 2, Keyframe animation, Speed Ramps, or 1440p/4K export, explain cleanly what works in **Sauzey Basic** and share the upgrade link:
 - **Sauzey Full Edition:** https://whop.com/tech-tools-and-talent/tech-tools-and-talent-community
